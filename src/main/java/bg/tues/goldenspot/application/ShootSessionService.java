@@ -7,7 +7,11 @@ import bg.tues.goldenspot.domain.location.LocationRepository;
 import bg.tues.goldenspot.domain.session.ShootSession;
 import bg.tues.goldenspot.domain.session.ShootSessionRepository;
 import java.time.LocalDate;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+@Service
+@Transactional
 public class ShootSessionService {
 
     private final ShootSessionRepository sessionRepository;
