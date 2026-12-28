@@ -6,6 +6,16 @@ public interface EquipmentState {
 
     EquipmentStatus status();
 
+    static EquipmentState from(EquipmentStatus status) {
+        return switch (status) {
+            case AVAILABLE -> new AvailableState();
+            case PACKED_FOR_SHOOT -> new PackedState();
+            case RENTED_OUT -> new RentedOutState();
+            case IN_SERVICE -> new InServiceState();
+            case RETURNED_TO_OWNER -> new ReturnedToOwnerState();
+        };
+    }
+
     default EquipmentState pack() {
         throw new IllegalStatusChangeException(status(), "pack");
     }
